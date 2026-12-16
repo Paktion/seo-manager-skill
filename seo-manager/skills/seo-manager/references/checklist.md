@@ -31,7 +31,7 @@ Based on Google Search Central guidance (developers.google.com/search/docs). Eac
 - [ ] Each page answers its query directly: what it is, how to get or do it, key facts. Thin templated pages get "Crawled – currently not indexed".
 - [ ] No fabricated claims (authorship, affiliation, official status, reviews). Unverified facts get softer, true wording.
 - [ ] No keyword stuffing, hidden text, doorway pages or scraped content (spam policies).
-- [ ] Clear authorship or "about" information builds trust, especially on fan or unofficial sites: say who made it and that it's unofficial.
+- [ ] Clear authorship and "about" information builds trust: who runs the site, how to contact them, and (for fan, review or comparison sites) any affiliation or lack of it.
 
 ## Links
 - [ ] Internal links are `<a href>` to real URLs, with descriptive anchor text. Nothing important is reachable only by script or forms.

@@ -1,5 +1,6 @@
 ---
 name: seo-manager
+license: MIT
 description: Manage a website's search-engine visibility end to end - read Google Search Console (performance, page indexing, sitemaps, enhancements, Core Web Vitals, HTTPS, manual actions, security, links), audit every page with scripts/seo_audit.py, fix titles, descriptions, canonicals, redirects, sitemaps and structured data, target new keywords, then ship and notify search engines. Use when the user asks about SEO, Google ranking, Search Console, indexing, "why isn't my page on Google", keywords to rank for, a site move, Bing Webmaster or IndexNow, or after adding or renaming many pages.
 ---
 
@@ -76,7 +77,7 @@ See `references/checklist.md` for the full list with Google's reasoning. The ess
 
 **Titles**
 - Unique per page.
-- Put the thing's name first, then the searcher's intent: "Basilisk Fang – how to get it", "Pricing – plans & limits".
+- Put the thing's name first, then the searcher's intent: "Trail Running Shoes – sizing & reviews", "Pricing – plans & limits", "How to Reset a Router – step by step".
 - About 50–60 characters before any site-name suffix. Google cuts by pixel width and may rewrite titles that are vague, stuffed or the same on every page.
 
 **Descriptions**

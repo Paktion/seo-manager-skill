@@ -1,0 +1,12 @@
+{
+  "name": "paktion-skills",
+  "owner": { "name": "Paktion" },
+  "description": "Claude Code plugins by Paktion",
+  "plugins": [
+    {
+      "name": "seo-manager",
+      "source": "./seo-manager",
+      "description": "SEO for any website: read Google Search Console, audit every page, fix titles, descriptions, canonicals, redirects, sitemaps and structured data, then notify search engines."
+    }
+  ]
+}
