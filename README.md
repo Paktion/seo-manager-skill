@@ -27,7 +27,7 @@ Then ask Claude things like:
 | Step | What happens |
 |---|---|
 | **1. Measure** | Reads Search Console: performance by query and page, page indexing (every "why not indexed" reason), sitemaps, Core Web Vitals, HTTPS, rich-result enhancements, manual actions, security issues and links. Records a dated baseline so you can see later whether changes worked. |
-| **2. Audit** | Runs `seo_audit.py` over every page and reports problems by severity (list below). |
+| **2. Audit** | Inspects rendered HTML or samples a live sitemap and reports problems by severity (list below). |
 | **3. Fix** | Fixes the template or generator that causes each problem, following Google Search Central guidance: titles, descriptions, canonicals, 301 redirects, sitemaps with real `lastmod`, robots.txt, structured data, internal links, mobile and speed. |
 | **4. Ship** | Rebuilds, re-audits, deploys, and checks the live pages as Googlebot sees them. |
 | **5. Notify** | Uses your sitemap and URL Inspection for Google, IndexNow for Bing, Yandex, Seznam and Naver, and Change of Address for domain moves. |
@@ -70,19 +70,21 @@ To install by hand instead, copy `seo-manager/skills/seo-manager` into `~/.claud
 
 To read Search Console, Claude needs browser access (Claude in Chrome, with you signed in to Google) or a Search Console API key. Without either, it still audits the site and fixes problems; it just can't read your Google data.
 
-## Use the audit script without Claude
+## Standalone command-line tools
+
+The repository includes optional audit and IndexNow commands under `tools/`, outside the installable `seo-manager/` plugin.
 
 Python 3.8+, standard library only, no install.
 
 ```
 # a static build folder: every page, fast (about 35 s for 13,000 pages)
-python seo-manager/skills/seo-manager/scripts/seo_audit.py --dir ./dist --base https://example.com
+python tools/seo_audit.py --dir ./dist --base https://example.com
 
 # a live site, sampled from its sitemap
-python seo-manager/skills/seo-manager/scripts/seo_audit.py --sitemap https://example.com/sitemap.xml --limit 300
+python tools/seo_audit.py --sitemap https://example.com/sitemap.xml --limit 300
 
 # in CI: fail the build on errors
-python seo-manager/skills/seo-manager/scripts/seo_audit.py --dir ./dist --base https://example.com --fail-on error --json seo-report.json
+python tools/seo_audit.py --dir ./dist --base https://example.com --fail-on error --json seo-report.json
 ```
 
 Useful flags:
@@ -94,7 +96,7 @@ Useful flags:
 To notify Bing and the other IndexNow engines:
 
 ```
-python seo-manager/skills/seo-manager/scripts/indexnow.py --key YOUR_KEY --sitemap https://example.com/sitemap.xml --since 2026-12-01
+python tools/indexnow.py --key YOUR_KEY --sitemap https://example.com/sitemap.xml --since 2026-12-01
 ```
 
 ## Repository layout
@@ -107,8 +109,8 @@ seo-manager/                           the plugin
     SKILL.md                           the workflow Claude follows
     references/search-console.md       every Search Console report and indexing reason, and what to do
     references/checklist.md            on-page and technical SEO checklist
-    scripts/seo_audit.py               whole-site audit (static build or live sitemap)
-    scripts/indexnow.py                submit changed URLs to IndexNow
+tools/seo_audit.py               whole-site audit (static build or live sitemap)
+tools/indexnow.py                submit changed URLs to IndexNow
 ```
 
 ## Contributing

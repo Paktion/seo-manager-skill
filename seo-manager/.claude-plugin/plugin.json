@@ -2,7 +2,18 @@
   "name": "seo-manager",
   "version": "1.0.0",
   "description": "SEO for any website: read Google Search Console, audit every page, fix titles, descriptions, canonicals, redirects, sitemaps and structured data, then notify search engines.",
-  "author": { "name": "Paktion" },
+  "author": {
+    "name": "Paktion"
+  },
   "license": "MIT",
-  "keywords": ["seo", "google", "search-console", "sitemap", "structured-data", "indexnow", "audit"]
+  "keywords": [
+    "seo",
+    "google",
+    "search-console",
+    "sitemap",
+    "structured-data",
+    "indexnow",
+    "audit"
+  ],
+  "icon": "./.claude-plugin/icon.png"
 }

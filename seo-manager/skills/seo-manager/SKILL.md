@@ -1,7 +1,7 @@
 ---
 name: seo-manager
 license: MIT
-description: Manage a website's search-engine visibility end to end - read Google Search Console (performance, page indexing, sitemaps, enhancements, Core Web Vitals, HTTPS, manual actions, security, links), audit every page with scripts/seo_audit.py, fix titles, descriptions, canonicals, redirects, sitemaps and structured data, target new keywords, then ship and notify search engines. Use when the user asks about SEO, Google ranking, Search Console, indexing, "why isn't my page on Google", keywords to rank for, a site move, Bing Webmaster or IndexNow, or after adding or renaming many pages.
+description: Manage a website's search-engine visibility end to end - read Google Search Console (performance, page indexing, sitemaps, enhancements, Core Web Vitals, HTTPS, manual actions, security, links), audit rendered pages, fix titles, descriptions, canonicals, redirects, sitemaps and structured data, target new keywords, then ship and notify search engines. Use when the user asks about SEO, Google ranking, Search Console, indexing, "why isn't my page on Google", keywords to rank for, a site move, Bing Webmaster or IndexNow, or after adding or renaming many pages.
 ---
 
 # SEO manager
@@ -47,12 +47,8 @@ For Bing, go to bing.com/webmasters → Search Performance, Site Explorer and Re
 
 ## 2. Audit every page
 
-```
-python scripts/seo_audit.py --dir ./dist --base https://example.com --json audit.json            # static build: all pages
-python scripts/seo_audit.py --sitemap https://example.com/sitemap.xml --limit 300 --json audit.json   # live site: a sample
-```
+For a static build, enumerate the generated HTML files and resolve their public URLs. For a live site, read its sitemap and inspect the listed URLs with the available browsing tools. If a full live audit is impractical, sample URLs across page types and report the coverage. Inspect the initial HTML response to see what is available before JavaScript runs. Group findings by severity:
 
-It reads pages the way a non-JS crawler does and reports, by severity:
 - **Titles:** missing, too long, duplicated.
 - **Descriptions:** missing, length, duplicated, a sentence said twice, cut off with "…".
 - **Canonicals:** missing, relative, another host, or a target with no page.
@@ -126,12 +122,10 @@ See `references/checklist.md` for the full list with Google's reasoning. The ess
 
 ## 4. Ship
 
-1. Rebuild and run the project's own checks. Then re-run `seo_audit.py` and confirm the counts went down and nothing new appeared.
+1. Rebuild and run the project's own checks. Repeat the same audit over the same URL set and compare the findings.
 2. Look at one or two changed pages in a browser.
 3. Commit, following the repo's rules about authorship and attribution, then deploy.
-4. Verify live as a crawler sees it:
-   `curl -s -A "Googlebot" https://example.com/page | grep -E "<title>|description|canonical"`.
-   Also check that removed URLs 301 to the right place: `curl -sI URL`.
+4. Inspect the live HTML response for the title, description and canonical. Check the HTTP status and redirect destination of removed URLs. Use Search Console URL Inspection for Google?s view of key pages.
 
 ## 5. Notify
 
